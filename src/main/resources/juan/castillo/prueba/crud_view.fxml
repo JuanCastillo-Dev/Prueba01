@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="juan.castillo.prueba.controller.CrudController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <padding><Insets bottom="12"/></padding>
+            <Label text="Gestión CRUD - JavaFX + AWS RDS" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Generar Reporte (Jasper)" onAction="#generarReporteJasper" style="-fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="8" prefWidth="340">
+            <padding><Insets right="15"/></padding>
+
+            <Label text="Documento / Código:"/>
+            <TextField fx:id="txtDocumento" promptText="Ej. DOC001"/>
+
+            <Label text="Nombre Completo:"/>
+            <TextField fx:id="txtNombre" promptText="Ej. Juan Pérez"/>
+
+            <Label text="Correo de Contacto:"/>
+            <TextField fx:id="txtCorreo" promptText="correo@ejemplo.com"/>
+
+            <Label text="Categoría:"/>
+            <ComboBox fx:id="cmbCategoria" maxWidth="Infinity"/>
+
+            <Label text="Tipo de Selección:"/>
+            <HBox spacing="10">
+                <RadioButton fx:id="rbOpcionA" text="OpcionA"/>
+                <RadioButton fx:id="rbOpcionB" text="OpcionB"/>
+                <RadioButton fx:id="rbOtro" text="Otro"/>
+            </HBox>
+
+            <CheckBox fx:id="chkDestacado" text="Destacado"/>
+
+            <HBox spacing="6">
+                <padding><Insets top="8"/></padding>
+                <Button text="Guardar" onAction="#guardarRegistro"/>
+                <Button text="Actualizar" onAction="#actualizarRegistro"/>
+                <Button text="Eliminar (Lógico)" onAction="#eliminarRegistroLogico"/>
+                <Button text="Limpiar" onAction="#limpiarFormulario"/>
+            </HBox>
+            <Button text="Refrescar Lista" onAction="#listarRegistros" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <center>
+        <TableView fx:id="tblRegistros">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colDocumento" text="Documento" prefWidth="120"/>
+                <TableColumn fx:id="colNombre" text="Nombre Completo" prefWidth="210"/>
+                <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="140"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                <TableColumn fx:id="colDestacado" text="Destacado" prefWidth="90"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>
+

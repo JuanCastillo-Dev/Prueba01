@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="juan.castillo.prueba.controller.ConexionRdsController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Conexión a Base de Datos MySQL (AWS RDS)" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <Label text="Ingresa los datos de tu instancia RDS antes de abrir el sistema."/>
+
+    <Label text="Endpoint / Host RDS:"/>
+    <TextField fx:id="txtHost" promptText="ejemplo.xxxx.us-east-1.rds.amazonaws.com"/>
+
+    <HBox spacing="10">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Puerto:"/>
+            <TextField fx:id="txtPort" text="3306"/>
+        </VBox>
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Base de Datos:"/>
+            <TextField fx:id="txtDatabase" promptText="ejemplo_hackathon_db"/>
+        </VBox>
+    </HBox>
+
+    <Label text="Usuario:"/>
+    <TextField fx:id="txtUser" promptText="usuario_rds"/>
+
+    <Label text="Contraseña:"/>
+    <PasswordField fx:id="txtPassword" promptText="••••••••"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Probar Conexión" onAction="#probarConexion"/>
+        <Button text="Conectar y Entrar" onAction="#conectarYEntrar" style="-fx-font-weight: bold;"/>
+    </HBox>
+</VBox>
+

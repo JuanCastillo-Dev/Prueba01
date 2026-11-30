@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" alignment="CENTER" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="juan.castillo.prueba.controller.MenuController">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label text="Menú Principal - Hackathon 261-S2" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <Label text="Conexión RDS activa. Selecciona una opción:"/>
+
+    <Button text="Abrir Gestión CRUD" onAction="#abrirModuloCrud" prefWidth="260" prefHeight="42"/>
+    <Button text="Generar Reporte (JasperReport)" onAction="#generarReporteJasper" prefWidth="260" prefHeight="42"
+            style="-fx-font-weight: bold;"/>
+</VBox>
+
